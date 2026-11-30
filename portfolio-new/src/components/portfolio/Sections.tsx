@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import photo from "@/assets/professional.png";
-import resumeUrl from "@/assets/resume.pdf";
+import resumeUrl from "@/assets/Sowndarya_R_Resume.pdf";
 import {
   certifications,
   competitive,
