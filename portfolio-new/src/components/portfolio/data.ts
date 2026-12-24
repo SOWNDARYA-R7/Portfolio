@@ -21,7 +21,7 @@ export const stats = [
   { label: "Current CGPA", value: 8.56, decimals: 2, suffix: "" },
   { label: "LeetCode Solved", value: 300, decimals: 0, suffix: "+" },
   { label: "CodeChef Solved", value: 800, decimals: 0, suffix: "+" },
-  { label: "Contests Attended", value: 126, decimals: 0, suffix: "" },
+  { label: "Contests Attended", value: 59, decimals: 0, suffix: "" },
 ];
 
 export const interests = [
@@ -96,7 +96,7 @@ export const competitive = [
   {
     platform: "CodeChef",
     url: "https://www.codechef.com/users/kit28csa165",
-    lines: ["Max DSA rating 1464 · 2 Star", "800+ problems solved", "61 contests attended"],
+    lines: ["Max DSA rating 1464 · 2 Star", "800+ problems solved", "59 contests attended"],
   },
 ];
 
@@ -210,10 +210,10 @@ export const skillGroups = [
   {
     title: "Programming Languages",
     items: [
-      ["cpp", 75],
-      ["c", 70],
-      ["python", 75],
-      ["java", 80],
+      ["cpp", 85],
+      ["c", 80],
+      ["python", 82],
+      ["java", 75],
     ],
   },
   {
@@ -276,7 +276,19 @@ export const experiences = [
   },
 ];
 
-export const projects = [
+export type Project = {
+  title: string;
+  category: string;
+  desc: string;
+  points: string[];
+  stack: TechKey[];
+  tags: string[];
+  metric: string;
+  github: string;
+  demo?: string;
+};
+
+export const projects: Project[] = [
   {
     title: "HR Analytics Dashboard & Employee Attrition Analysis",
     category: "Data Analytics",
@@ -318,6 +330,7 @@ export const projects = [
     tags: ["NLP", "xLSTM"],
     metric: "95.94% accuracy",
     github: "https://github.com/SOWNDARYA-R7/SMS_Spam_detection_in_xLSTM",
+    demo: "https://sms-spam-detection-on-x-lstm-five.vercel.app/",
   },
   {
     title: "CareerHub — Learning & Career Discovery",
@@ -332,6 +345,7 @@ export const projects = [
     tags: ["SerpApi"],
     metric: "MongoDB caching",
     github: "https://github.com/SOWNDARYA-R7/CareerHUB",
+    demo: "https://career-hub-chi-ivory.vercel.app/",
   },
   {
     title: "Zoho-Style CRM System",

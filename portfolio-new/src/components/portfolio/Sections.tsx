@@ -645,6 +645,16 @@ export function Projects() {
                 >
                   <Code2 size={16} /> Details
                 </button>
+                {p.demo && (
+                  <a
+                    href={p.demo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-gradient-brand px-4 py-2 text-sm font-medium text-primary-foreground transition hover:-translate-y-0.5"
+                  >
+                    <ExternalLink size={16} /> Live Demo
+                  </a>
+                )}
                 <a
                   href={p.github || profile.github}
                   target="_blank"
@@ -710,6 +720,16 @@ export function Projects() {
                 </span>
               ))}
             </div>
+            {open.demo && (
+              <a
+                href={open.demo}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-8 mr-3 inline-flex items-center gap-2 rounded-xl bg-gradient-brand px-5 py-2.5 font-semibold text-primary-foreground transition hover:-translate-y-0.5"
+              >
+                <ExternalLink size={18} /> Visit Live Project
+              </a>
+            )}
             <a
               href={open.github || profile.github}
               target="_blank"
