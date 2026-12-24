@@ -44,14 +44,16 @@ function Logo({
   size = 28,
   spin = false,
 }: {
-  t: Tech & { invert?: boolean };
+  t?: Tech & { invert?: boolean };
   size?: number;
   spin?: boolean;
 }) {
+  if (!t?.icon) return null;
+
   return (
     <img
       src={t.icon}
-      alt=""
+      alt={t.name}
       width={size}
       height={size}
       loading="lazy"
@@ -59,6 +61,10 @@ function Logo({
       style={{ width: size, height: size }}
     />
   );
+}
+
+function getTech(key: string): Tech | undefined {
+  return Object.prototype.hasOwnProperty.call(tech, key) ? tech[key as TechKey] : undefined;
 }
 
 function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
@@ -115,7 +121,7 @@ export function Hero() {
             className={`absolute ${floatPos[i]} glass grid h-14 w-14 place-items-center rounded-2xl opacity-60 animate-float`}
             style={{ animationDelay: `${i * 0.7}s` }}
           >
-            <Logo t={tech[k]} size={26} />
+            <Logo t={getTech(k)} size={26} />
           </div>
         ))}
       </div>
@@ -372,9 +378,9 @@ function Orbit() {
             >
               <div className="orbit-face">
                 <div className="group relative -ml-6 -mt-6 grid h-12 w-12 place-items-center rounded-2xl glass transition hover:scale-125 hover:shadow-[0_0_30px_var(--glow)] sm:h-14 sm:w-14">
-                  <Logo t={tech[k]} size={26} />
+                  <Logo t={getTech(k)} size={26} />
                   <span className="pointer-events-none absolute -top-8 whitespace-nowrap rounded-md bg-popover px-2 py-1 text-[11px] opacity-0 shadow transition group-hover:opacity-100">
-                    {tech[k].name}
+                    {getTech(k)?.name ?? k}
                   </span>
                 </div>
               </div>
@@ -406,9 +412,9 @@ export function Skills() {
                 <li key={k} className="group">
                   <div className="mb-1.5 flex items-center gap-3">
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-secondary [perspective:400px]">
-                      <Logo t={tech[k]} size={20} spin />
+                      <Logo t={getTech(k)} size={20} spin />
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-sm">{tech[k].name}</span>
+                    <span className="min-w-0 flex-1 truncate text-sm">{getTech(k)?.name ?? k}</span>
                     <span className="font-mono text-xs text-muted-foreground">{lvl}%</span>
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
@@ -537,8 +543,8 @@ export function Experience() {
                     key={k}
                     className="inline-flex items-center gap-2 rounded-lg border bg-card/50 px-3 py-1.5 text-xs"
                   >
-                    <Logo t={tech[k]} size={14} />
-                    {tech[k].name}
+                    <Logo t={getTech(k)} size={14} />
+                    {getTech(k)?.name ?? k}
                   </span>
                 ))}
               </div>
@@ -621,7 +627,7 @@ export function Projects() {
               <div className="absolute inset-0 flex items-center justify-center gap-3 transition duration-700 group-hover:scale-110">
                 {p.stack.slice(0, 4).map((k) => (
                   <span key={k} className="grid h-12 w-12 place-items-center rounded-xl glass">
-                    <Logo t={tech[k]} size={26} />
+                    <Logo t={getTech(k)} size={26} />
                   </span>
                 ))}
               </div>
@@ -694,8 +700,8 @@ export function Projects() {
                   key={k}
                   className="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs"
                 >
-                  <Logo t={tech[k]} size={14} />
-                  {tech[k].name}
+                  <Logo t={getTech(k)} size={14} />
+                  {getTech(k)?.name ?? k}
                 </span>
               ))}
               {open.tags.map((t) => (

@@ -2,109 +2,174 @@ import { useEffect, useRef, useState } from "react";
 
 export function useRevealAll() {
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>(".reveal");
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-visible");
-            io.unobserve(e.target);
+    const elements = document.querySelectorAll<HTMLElement>(".reveal");
+
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((element) => element.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
           }
-        }),
+        });
+      },
       { threshold: 0.12 },
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
   }, []);
 }
 
 export function useActiveSection(ids: string[]) {
-  const [active, setActive] = useState(ids[0]);
+  const [active, setActive] = useState(ids[0] ?? "");
+
   useEffect(() => {
+    if (ids.length === 0) {
+      setActive("");
+      return;
+    }
+
     const onScroll = () => {
       const y = window.scrollY + window.innerHeight * 0.35;
       let current = ids[0];
+
       for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= y) current = id;
+        const element = document.getElementById(id);
+        if (element && element.offsetTop <= y) current = id;
       }
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4)
+
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
         current = ids[ids.length - 1];
+      }
+
       setActive(current);
     };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [ids]);
+
   return active;
 }
 
 export function useTyping(words: string[], speed = 80, pause = 1600) {
   const [text, setText] = useState("");
-  const [i, setI] = useState(0);
-  const [del, setDel] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
   useEffect(() => {
-    const word = words[i % words.length] ?? "";
-    const t = setTimeout(
+    if (words.length === 0) {
+      setText("");
+      setIndex(0);
+      setDeleting(false);
+      return;
+    }
+
+    const word = words[index % words.length] ?? "";
+    const delay = !deleting && text === word ? pause : deleting ? speed / 2 : speed;
+
+    const timer = window.setTimeout(
       () => {
-        if (!del) {
+        if (!deleting) {
           const next = word.slice(0, text.length + 1);
           setText(next);
-          if (next === word) setDel(true);
+          if (next === word) setDeleting(true);
         } else {
-          const next = word.slice(0, text.length - 1);
+          const next = word.slice(0, Math.max(0, text.length - 1));
           setText(next);
           if (next === "") {
-            setDel(false);
-            setI((v) => v + 1);
+            setDeleting(false);
+            setIndex((value) => value + 1);
           }
         }
       },
-      !del && text === word ? pause : del ? speed / 2 : speed,
+      Math.max(0, delay),
     );
-    return () => clearTimeout(t);
-  }, [text, del, i, words, speed, pause]);
+
+    return () => window.clearTimeout(timer);
+  }, [words, index, text, deleting, speed, pause]);
+
   return text;
 }
 
 export function useCounter(target: number, decimals = 0, duration = 1600) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [val, setVal] = useState(0);
+  const [value, setValue] = useState(0);
+
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver((entries) => {
-      const e = entries[0];
-      if (!e?.isIntersecting) return;
-      io.disconnect();
+    const element = ref.current;
+    if (!element) return;
+
+    if (!("IntersectionObserver" in window) || duration <= 0) {
+      setValue(target);
+      return;
+    }
+
+    let frame = 0;
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (!entry?.isIntersecting) return;
+
+      observer.disconnect();
       const start = performance.now();
+
       const tick = (now: number) => {
-        const p = Math.min(1, (now - start) / duration);
-        setVal(target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setValue(target * eased);
+
+        if (progress < 1) frame = requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
+
+      frame = requestAnimationFrame(tick);
     });
-    io.observe(el);
-    return () => io.disconnect();
+
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, [target, duration]);
-  return { ref, display: val.toFixed(decimals) };
+
+  return { ref, display: value.toFixed(decimals) };
 }
 
 export function useTheme() {
   const [dark, setDark] = useState(true);
+
   useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
+    const saved = localStorage.getItem("theme");
+    const shouldBeDark = saved
+      ? saved === "dark"
+      : document.documentElement.classList.contains("dark");
+
+    setDark(shouldBeDark);
+    document.documentElement.classList.toggle("dark", shouldBeDark);
   }, []);
+
   const toggle = () => {
     const next = !dark;
     setDark(next);
     document.documentElement.classList.toggle("dark", next);
+
     try {
       localStorage.setItem("theme", next ? "dark" : "light");
     } catch {
-      /* ignore storage write failures */
+      // Ignore storage write failures.
     }
   };
+
   return { dark, toggle };
 }

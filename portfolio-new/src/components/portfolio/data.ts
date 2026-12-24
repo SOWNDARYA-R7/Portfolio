@@ -21,7 +21,7 @@ export const stats = [
   { label: "Current CGPA", value: 8.56, decimals: 2, suffix: "" },
   { label: "LeetCode Solved", value: 300, decimals: 0, suffix: "+" },
   { label: "CodeChef Solved", value: 800, decimals: 0, suffix: "+" },
-  { label: "Contests Attended", value: 59, decimals: 0, suffix: "" },
+  { label: "Contests Attended", value: 126, decimals: 0, suffix: "" },
 ];
 
 export const interests = [
@@ -96,7 +96,7 @@ export const competitive = [
   {
     platform: "CodeChef",
     url: "https://www.codechef.com/users/kit28csa165",
-    lines: ["Max DSA rating 1464 · 2 Star", "800+ problems solved", "59 contests attended"],
+    lines: ["Max DSA rating 1464 · 2 Star", "800+ problems solved", "61 contests attended"],
   },
 ];
 
@@ -145,6 +145,22 @@ export const tech = {
   sklearn: { name: "scikit-learn", icon: dev("scikitlearn") },
   spring: { name: "Spring Boot", icon: dev("spring") },
   jwt: { name: "JWT", icon: "https://cdn.simpleicons.org/jsonwebtokens/8b5cf6" },
+  excel: {
+    name: "Microsoft Excel",
+    icon: "https://img.icons8.com/color/96/microsoft-excel-2019.png",
+  },
+  "power-query": {
+    name: "Power Query",
+    icon: "https://img.icons8.com/color/96/microsoft-excel-2019.png",
+  },
+  "pivot-tables": {
+    name: "Pivot Tables",
+    icon: "https://img.icons8.com/fluency/96/table.png",
+  },
+  "pivot-charts": {
+    name: "Pivot Charts",
+    icon: "https://img.icons8.com/fluency/96/combo-chart.png",
+  },
 } satisfies Record<string, Tech>;
 export type TechKey = keyof typeof tech;
 
@@ -194,10 +210,10 @@ export const skillGroups = [
   {
     title: "Programming Languages",
     items: [
-      ["cpp", 85],
-      ["c", 80],
-      ["python", 82],
-      ["java", 75],
+      ["cpp", 75],
+      ["c", 70],
+      ["python", 75],
+      ["java", 80],
     ],
   },
   {
@@ -262,18 +278,18 @@ export const experiences = [
 
 export const projects = [
   {
-    title: "Manufacturing Quality Analysis & Defect Prediction Platform",
-    category: "AI / ML",
-    desc: "End-to-end predictive maintenance and quality analytics platform analyzing 10,000 production records to forecast machine failures with SHAP root-cause explanations and BI insights.",
+    title: "HR Analytics Dashboard & Employee Attrition Analysis",
+    category: "Data Analytics",
+    desc: "Interactive HR analytics dashboard built using Microsoft Excel to analyze 1,470 employee records, identify attrition patterns, and uncover workforce insights through data cleaning, PivotTables, and visual analytics.",
     points: [
-      "EDA and statistical testing (Chi-square, Mann-Whitney U) on 10,000 AI4I production records using Pandas to isolate failure drivers like torque and tool wear.",
-      "FastAPI ML service benchmarking Logistic Regression, Random Forest, and XGBoost with SHAP explainability, integrated with a Node.js/Express + MongoDB API for real-time defect alerts.",
-      "Power BI dashboard built on a fact/dimension star schema with DAX measures tracking defect rates, production line performance, and root-cause trends.",
+      "Cleaned and transformed the IBM HR Analytics dataset using Excel Power Query, including creating age groups and preparing data for analysis.",
+      "Developed PivotTables, PivotCharts, and interactive department slicers to analyze employee attrition by department, age group, job satisfaction, overtime, and gender.",
+      "Designed an interactive HR dashboard with KPIs including headcount, employees left, attrition rate, average age, average monthly income, highest salary, and median salary.",
     ],
-    stack: ["python", "fastapi", "node", "express", "mongodb"] as TechKey[],
-    tags: ["XGBoost", "SHAP", "Power BI", "In Progress"],
-    metric: "10K+ Records Analyzed",
-    github: "",
+    stack: ["excel", "power-query", "pivot-tables", "pivot-charts"] as TechKey[],
+    tags: ["HR Analytics", "Data Visualization", "Employee Attrition", "Completed"],
+    metric: "1,470 Employee Records Analyzed",
+    github: "https://github.com/SOWNDARYA-R7/HR-Analytics-Excel-Dashboard",
   },
   {
     title: "AI-Powered Government Scheme Gap Detector",
